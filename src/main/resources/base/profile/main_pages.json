@@ -1,0 +1,9 @@
+{
+  "src": [
+    "pages/LoginPage",
+    "pages/RegisterPage",
+    "pages/MainLayoutPage",
+    "pages/AddEditMemoPage",
+    "pages/ChangePasswordPage"
+  ]
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <title>智能备忘录 - 数字化生活智能助手</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Reveal.js Core CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <!-- Dracula Theme for a modern developer look -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/dracula.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --r-main-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --r-heading-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --accent-color: #50fa7b; /* Green */
+            --secondary-color: #8be9fd; /* Cyan */
+            --highlight-color: #ff79c6; /* Pink */
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-transform: none;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 { color: var(--accent-color); text-shadow: 0 0 20px rgba(80, 250, 123, 0.3); }
+        .reveal h2 { color: var(--secondary-color); margin-bottom: 40px; }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.5em !important;
+            margin: 8px;
+            color: #f8f8f2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .tag:hover { background: var(--accent-color); color: #282a36; transform: translateY(-2px); }
+
+        .feature-card {
+            background: rgba(40, 42, 54, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-color);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .icon-box {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .stats-box {
+            background: #44475a;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.6em;
+            color: #f8f8f2;
+        }
+
+        .mockup-container {
+            background: #1e1e1e;
+            border-radius: 30px;
+            padding: 10px;
+            border: 8px solid #333;
+            width: 240px;
+            height: 480px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .mockup-screen {
+            background: #282a36;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.4em;
+        }
+
+        .footer-note {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.4em;
+            color: #6272a4;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Cover -->
+            <section data-background-gradient="radial-gradient(#44475a, #282a36)">
+                <div style="margin-top: 50px;">
+                    <i class="fas fa-brain icon-box" style="font-size: 3em; color: var(--accent-color);"></i>
+                    <h1 style="font-size: 2.8em;">智能备忘录</h1>
+                    <h3 style="font-size: 1.1em; color: #bd93f9; margin-bottom: 50px;">Smart Memo — 深度语义解析与位置感知助手</h3>
+                    <div style="margin-top: 30px;">
+                        <span class="tag"><i class="fab fa-flutter"></i> Flutter Multi-platform</span>
+                        <span class="tag"><i class="fas fa-microchip"></i> NLP 引擎</span>
+                        <span class="tag"><i class="fas fa-map-marker-alt"></i> 地理围栏</span>
+                        <span class="tag"><i class="fas fa-shield-alt"></i> 离线隐私</span>
+                    </div>
+                </div>
+                <div class="footer-note">演示人：项目组 | 2024.06</div>
+            </section>
+
+            <!-- Slide 2: The Pain Points -->
+            <section>
+                <h2>现状与挑战</h2>
+                <div class="grid-layout">
+                    <div class="feature-card fragment fade-right">
+                        <div class="icon-box"><i class="fas fa-keyboard"></i></div>
+                        <h3>录入繁琐</h3>
+                        <p style="font-size: 0.6em;">传统备忘录需要手动选择日期、设置提醒、输入地点，操作链路长，极易打断思绪。</p>
+                    </div>
+                    <div class="feature-card fragment fade-left">
+                        <div class="icon-box"><i class="fas fa-bell-slash"></i></div>
+                        <h3>提醒死板</h3>
+                        <p style="font-size: 0.6em;">仅支持时间触发，忽略了“场景”的重要性。很多任务只有到了特定地点（如超市、办公室）才具有执行意义。</p>
+                    </div>
+                    <div class="feature-card fragment fade-right">
+                        <div class="icon-box"><i class="fas fa-smile-beam"></i></div>
+                        <h3>缺乏情感关联</h3>
+                        <p style="font-size: 0.6em;">文字是冰冷的。传统工具无法感知用户在记录时的情绪波动，难以进行心理健康回溯。</p>
+                    </div>
+                    <div class="feature-card fragment fade-left">
+                        <div class="icon-box"><i class="fas fa-user-secret"></i></div>
+                        <h3>隐私焦虑</h3>
+                        <p style="font-size: 0.6em;">云端存储虽然方便，但核心个人计划与情绪数据存在泄露风险，用户需要绝对的本地掌控感。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Core Innovation - NLP -->
+            <section>
+                <h2 style="color: var(--highlight-color);">核心创新：语义解析 (NLP)</h2>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="flex: 1; text-align: left;">
+                        <div class="feature-card" style="border-left-color: var(--highlight-color);">
+                            <p style="font-size: 0.8em; margin: 0;">输入一句话：</p>
+                            <p style="font-size: 1.1em; color: var(--accent-color); font-style: italic;">"明天下午3点在<span style="color:var(--secondary-color)">软件园</span>有个会，心情<span style="color:var(--highlight-color)">有点累</span>"</p>
+                        </div>
+                        <ul style="font-size: 0.7em; margin-top: 30px;">
+                            <li class="fragment"><b>智能提炼：</b> 自动提取标题 "有个会"</li>
+                            <li class="fragment"><b>时间转换：</b> "明天下午3点" → 2024-06-10 15:00:00</li>
+                            <li class="fragment"><b>空间定位：</b> 识别地点关键词 "软件园" 并激活地理围栏</li>
+                            <li class="fragment"><b>情感着色：</b> 识别 "有点累" 为负向情绪，卡片自动变为忧郁蓝</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 0.5;" class="fragment fade-in">
+                        <div class="mockup-container">
+                            <div class="mockup-screen">
+                                <div style="width: 80%; height: 40px; background: #44475a; border-radius: 5px; margin-bottom: 20px;"></div>
+                                <div style="width: 80%; height: 100px; background: #6272a4; border-radius: 10px; padding: 10px;">
+                                    <div style="width: 100%; height: 10px; background: var(--accent-color); margin-bottom: 10px;"></div>
+                                    <div style="width: 60%; height: 10px; background: #f8f8f2;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Dual Reminder System -->
+            <section>
+                <h2>双重提醒系统</h2>
+                <div class="grid-layout">
+                    <div class="feature-card fragment custom-blur">
+                        <h3 style="color: var(--accent-color);"><i class="fas fa-clock"></i> 时间维</h3>
+                        <p style="font-size: 0.6em;">基于 `flutter_local_notifications` 的高精度调度，支持跨平台（Web/Win/App）准点推送。</p>
+                        <div class="stats-box">即将触发：倒计时 00:45:12</div>
+                    </div>
+                    <div class="feature-card fragment custom-blur">
+                        <h3 style="color: var(--secondary-color);"><i class="fas fa-compass"></i> 空间维</h3>
+                        <p style="font-size: 0.6em;">后台静默监听 GPS，当用户进入指定关键词地点 500 米范围内，即刻触发强提醒。</p>
+                        <div class="stats-box">位置感知：已到达 软件园 附近</div>
+                    </div>
+                </div>
+                <div style="margin-top: 40px; font-size: 0.6em; color: #6272a4;" class="fragment">
+                    * 技术栈：Geolocator (定位) + Notification Service (通知)
+                </div>
+            </section>
+
+            <!-- Slide 5: Emotion Analytics -->
+            <section>
+                <h2>情感可视化与回溯</h2>
+                <p style="font-size: 0.7em; margin-bottom: 30px;">不只是记录事情，更是记录生活轨迹与心理曲线。</p>
+                <div style="display: flex; justify-content: space-around; align-items: flex-end; height: 300px;">
+                    <div class="fragment" data-fragment-index="1" style="width: 60px; height: 80%; background: var(--accent-color); border-radius: 5px 5px 0 0;">
+                        <div style="font-size: 0.4em; margin-top: -30px;">开心 60%</div>
+                    </div>
+                    <div class="fragment" data-fragment-index="2" style="width: 60px; height: 30%; background: var(--secondary-color); border-radius: 5px 5px 0 0;">
+                        <div style="font-size: 0.4em; margin-top: -30px;">平静 20%</div>
+                    </div>
+                    <div class="fragment" data-fragment-index="3" style="width: 60px; height: 40%; background: var(--highlight-color); border-radius: 5px 5px 0 0;">
+                        <div style="font-size: 0.4em; margin-top: -30px;">焦虑 20%</div>
+                    </div>
+                </div>
+                <div class="feature-card fragment fade-up" style="margin-top: 30px;">
+                    <p style="font-size: 0.6em;"><i class="fas fa-chart-line"></i> <b>情绪趋势图：</b> 结合 `fl_chart` 展示过去 7 天的情绪均值变化，辅助用户发现心理规律。</p>
+                </div>
+            </section>
+
+            <!-- Slide 6: Technical Architecture -->
+            <section>
+                <h2>技术架构：稳健与高效</h2>
+                <div style="font-size: 0.7em;">
+                    <div class="feature-card fragment">
+                        <b>前端表现层：</b> Flutter (Material 3) — 响应式布局，适配 Web 与移动端。
+                    </div>
+                    <div class="feature-card fragment">
+                        <b>状态管理层：</b> Provider — 极简的数据流向，确保 UI 与业务逻辑解耦。
+                    </div>
+                    <div class="feature-card fragment">
+                        <b>数据持久层：</b> SharedPreferences + JSON — 离线存储，零配置，高安全。
+                    </div>
+                    <div class="feature-card fragment">
+                        <b>核心引擎层：</b> 自研 Regex-NLP + Sentiment Service — 毫秒级语义解析。
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Future Vision -->
+            <section data-background-color="#282a36">
+                <h2>未来愿景</h2>
+                <div class="grid-layout">
+                    <div style="text-align: left;" class="fragment">
+                        <h3 style="font-size: 0.8em; color: var(--accent-color);">1. 语音智能录入</h3>
+                        <p style="font-size: 0.5em;">集成 ASR 技术，彻底解放双手，实现“开口即记录”。</p>
+                    </div>
+                    <div style="text-align: left;" class="fragment">
+                        <h3 style="font-size: 0.8em; color: var(--secondary-color);">2. AI 生活教练</h3>
+                        <p style="font-size: 0.5em;">基于长期数据，提供个性化的时间管理建议与压力疏导方案。</p>
+                    </div>
+                    <div style="text-align: left;" class="fragment">
+                        <h3 style="font-size: 0.8em; color: var(--highlight-color);">3. 生态互联</h3>
+                        <p style="font-size: 0.5em;">与日历、健康等系统级 App 深度集成，打造全方位数字大脑。</p>
+                    </div>
+                    <div style="text-align: left;" class="fragment">
+                        <h3 style="font-size: 0.8em; color: #f1fa8c;">4. 团队协作模式</h3>
+                        <p style="font-size: 0.5em;">在保持隐私的前提下，实现加密的任务共享与协同。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Q&A / Ending -->
+            <section data-background-gradient="linear-gradient(135deg, #282a36 0%, #6272a4 100%)">
+                <h1 style="font-size: 3.5em;">THANKS</h1>
+                <p style="font-size: 1.2em; color: var(--accent-color);">让记录更有温度，让提醒更具智慧</p>
+                <div style="margin-top: 80px;">
+                    <p style="font-size: 0.8em; color: #f8f8f2;">Q & A</p>
+                    <p style="font-size: 0.5em; color: #abb2bf;">Powered by Trae AI & Flutter</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            center: true,
+            transition: 'convex', // none/fade/slide/convex/concave/zoom
+            backgroundTransition: 'zoom',
+            controls: true,
+            progress: true,
+            slideNumber: 'c/t',
+            autoAnimate: true,
+            // 响应式
+            width: 1280,
+            height: 720,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>

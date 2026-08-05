@@ -1,0 +1,10 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "智能备忘录 - 听懂你的表达，感知你的场景" },
+    { "name": "EntryAbility_desc", "value": "智能备忘录主程序" },
+    { "name": "EntryAbility_label", "value": "智能备忘录" },
+    { "name": "app_name", "value": "智能备忘录" },
+    { "name": "location_permission_reason", "value": "用于基于位置的智能提醒功能" },
+    { "name": "notification_permission_reason", "value": "用于发送备忘提醒通知" }
+  ]
+}

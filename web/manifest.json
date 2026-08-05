@@ -1,0 +1,35 @@
+{
+    "name": "智能备忘录 - Smart Memo",
+    "short_name": "智能备忘录",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#282a36",
+    "theme_color": "#21252b",
+    "description": "智能备忘录 - 深度语义解析与位置感知助手，完全离线运行",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
